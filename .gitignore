@@ -1,0 +1,32 @@
+# Python Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Large Datasets
+data/*
+!data/.gitkeep
+
+# Generated Experimental Results
+results/*
+!results/.gitkeep
+
+# Temporary Files
+*.log
+*.tmp
