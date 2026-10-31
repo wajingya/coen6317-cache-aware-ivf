@@ -38,19 +38,21 @@ The project will compare three cache replacement policies (LRU, LFU, and Random 
 
 **Milestone: Project Initialization and Architecture Validation**
 
+
 **Tasks:**
 
-- [ ] Create the local project workspace.
-- [ ] Initialize the Git repository.
-- [ ] Establish the project directory structure.
-- [ ] Create the project timeline and README.
-- [ ] Configure the Python virtual environment.
-- [ ] Install and verify FAISS, NumPy, and redis-py.
-- [ ] Configure and test the Redis server.
-- [ ] Build a minimal FAISS IVF index.
-- [ ] Investigate FAISS posting list extraction and disk-based storage.
-- [ ] Verify that Python can retrieve an externally stored posting list.
-- [ ] Create the GitHub repository and push the initial project structure.
+- [x] Create the local project workspace.
+- [x] Initialize the Git repository.
+- [x] Establish the project directory structure.
+- [x] Create the project timeline and README.
+- [x] Configure the Python virtual environment.
+- [x] Install and verify FAISS, NumPy, and redis-py.
+- [x] Configure and test the Redis server.
+- [x] Build a minimal FAISS IVF index.
+- [x] Investigate FAISS posting list extraction and disk-based storage.
+- [x] Verify that Python can retrieve an externally stored posting list.
+- [x] Create the GitHub repository and push the initial project structure.
+
 
 **Deliverables:**
 
