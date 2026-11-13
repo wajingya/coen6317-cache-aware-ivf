@@ -2,9 +2,10 @@
 
 **Project:** Evaluating Cache Replacement Strategies for Vector Search  
 **Team:** CacheCraft  
-**Project Repository:** `coen6317-cache-aware-ivf`  
+**Repository:** `coen6317-cache-aware-ivf`  
 **Project Start Date:** October 30, 2026  
-**Internal Completion Deadline:** November 26, 2026  
+**Timeline Updated:** November 12, 2026  
+**Original Internal Deadline:** November 26, 2026  
 **Final Report Deadline:** December 3, 2026  
 **Project Presentation:** December 3, 2026
 
@@ -14,7 +15,7 @@
 
 Develop and evaluate a cache-aware IVF vector search prototype under limited memory capacity.
 
-The project will compare three cache replacement policies (LRU, LFU, and Random Replacement) under different cache capacities and query workload distributions.
+The project compares three cache replacement policies (LRU, LFU, and Random Replacement) under different cache capacities and query workload distributions.
 
 ### Experimental Configuration
 
@@ -32,130 +33,263 @@ The project will compare three cache replacement policies (LRU, LFU, and Random 
 
 ---
 
-## 2. Development Timeline
+## 2. Updated Development Timeline
 
-### Week 1: October 30 – November 5
+### Phase 1 — Project Initialization and Architecture Validation
 
-**Milestone: Project Initialization and Architecture Validation**
+**Period:** October 30 – November 5, 2026
 
+**Status:** Completed
 
-**Tasks:**
+#### Tasks
 
 - [x] Create the local project workspace.
-- [x] Initialize the Git repository.
+- [x] Initialize the Git repository and GitHub repository.
 - [x] Establish the project directory structure.
 - [x] Create the project timeline and README.
 - [x] Configure the Python virtual environment.
 - [x] Install and verify FAISS, NumPy, and redis-py.
 - [x] Configure and test the Redis server.
-- [x] Build a minimal FAISS IVF index.
-- [x] Investigate FAISS posting list extraction and disk-based storage.
-- [x] Verify that Python can retrieve an externally stored posting list.
-- [x] Create the GitHub repository and push the initial project structure.
+- [x] Build and validate a minimal FAISS IVF index.
+- [x] Investigate FAISS posting list extraction.
+- [x] Verify external posting list retrieval.
+- [x] Push the initial project structure to GitHub.
 
-
-**Deliverables:**
-
-- Initialized GitHub repository.
-- Working Python development environment.
-- Verified FAISS and Redis connectivity.
-- Initial architecture feasibility test.
-
-**Acceptance Criteria:**
-
-- [ ] Required dependencies can be imported successfully.
-- [ ] Redis responds to a basic read/write test.
-- [ ] FAISS can construct and query a minimal IVF index.
-- [ ] A posting list can be accessed outside the standard FAISS search path.
+**Milestone:** Development environment and architecture feasibility validated.
 
 ---
 
-### Week 2: November 6 – November 12
+### Phase 2 — Core Storage and Cache Infrastructure
 
-**Milestone: Core Prototype Implementation**
+**Period:** November 6 – November 12, 2026
 
-**Tasks:**
+**Status:** Core infrastructure completed; cache replacement policies pending.
 
-- [ ] Implement disk-based posting list storage and retrieval.
-- [ ] Implement the Python Cache Manager.
-- [ ] Integrate Redis GET/SET operations.
-- [ ] Implement cache hit and cache miss handling.
-- [ ] Configure Redis LRU eviction.
-- [ ] Configure Redis LFU eviction.
-- [ ] Configure Redis Random eviction.
-- [ ] Implement distance computation and Top-k result selection.
-- [ ] Integrate IVF cluster selection with external posting list retrieval.
+#### WP1 — Dataset Loader
+
+- [x] Implement NumPy dataset loading.
+- [x] Validate vector dimensions and data types.
+- [x] Prepare the synthetic development dataset.
+- [x] Pass dataset loader unit tests.
+
+#### WP2 — FAISS IVF Index
+
+- [x] Implement IVF index initialization.
+- [x] Implement index training and vector insertion.
+- [x] Implement index save/load operations.
+- [x] Implement IVF cluster selection.
+- [x] Validate posting list assignments.
+- [x] Pass IVF index unit tests.
+
+#### WP3 — Posting List Storage
+
+- [x] Extract posting lists from the FAISS IVF index.
+- [x] Implement disk-based posting list serialization.
+- [x] Implement posting list loading.
+- [x] Validate disk storage round-trip correctness.
+- [x] Pass posting list storage tests.
+
+#### WP4 — Redis Cache Manager: Completed Components
+
+- [x] Establish Redis connection.
+- [x] Implement posting list serialization and deserialization.
+- [x] Implement Redis GET and PUT operations.
+- [x] Implement payload size tracking.
+- [x] Implement byte-based cache capacity configuration.
+- [x] Implement capacity enforcement.
+- [x] Implement WATCH and MULTI/EXEC transaction handling.
+- [x] Implement `evict(cluster_id)`.
+- [x] Validate normal and repeated eviction.
+- [x] Validate multi-cluster eviction isolation.
+- [x] Validate missing payload and metadata handling.
+- [x] Pass 24 Cache Manager tests.
+
+**Milestone:** IVF index, disk storage, and Redis cache infrastructure validated.
+
+---
+
+### Phase 3 — Cache Replacement Policies
+
+**Target Date:** November 13, 2026
+
+**Status:** Pending
+
+#### WP4 — Remaining Implementation
+
+- [ ] Implement LRU victim selection.
+- [ ] Implement LFU victim selection.
+- [ ] Implement Random victim selection.
+- [ ] Maintain policy-specific access metadata.
+- [ ] Integrate victim selection with `evict()`.
+- [ ] Integrate automatic eviction with `put()`.
+- [ ] Ensure cache hits update policy metadata correctly.
+- [ ] Validate cache capacity enforcement after eviction.
+- [ ] Complete policy correctness and integration tests.
+- [ ] Ensure independent experiment configurations do not share stale cache state.
+
+**Deliverable:** A configurable Redis Cache Manager supporting LRU, LFU, and Random Replacement.
+
+**Acceptance Criteria:**
+
+- [ ] All three policies select valid eviction victims.
+- [ ] Cache capacity remains within the configured byte limit.
+- [ ] Eviction correctly updates payload and metadata.
+- [ ] All three policies pass basic correctness tests.
+
+**Milestone:** WP4 completed.
+
+---
+
+### Phase 4 — Cache-Aware IVF Vector Search
+
+**Target Date:** November 18, 2026
+
+**Status:** Pending
+
+#### WP5 — Search Implementation
+
+- [ ] Integrate FAISS IVF cluster selection.
+- [ ] Implement cache-aware posting list retrieval.
+- [ ] Handle Redis Cache Hits.
+- [ ] Handle Cache Misses and disk reads.
+- [ ] Integrate cache insertion and automatic eviction.
+- [ ] Implement squared Euclidean distance computation.
+- [ ] Implement Top-k result selection.
 - [ ] Validate search results against a reference implementation.
-- [ ] Write functional tests for the main components.
+- [ ] Complete end-to-end search correctness tests.
 
-**Deliverables:**
-
-- Functional cache-aware IVF vector search prototype.
-- Three configurable cache replacement policies.
-- Initial correctness tests.
+**Deliverable:** Functional Cache-Aware IVF Vector Search.
 
 **Acceptance Criteria:**
 
-- [ ] Queries can complete through the external posting list access pipeline.
-- [ ] Cache hits and misses produce correct retrieval behavior.
-- [ ] All three eviction policies can be configured and tested.
-- [ ] Top-k search results pass the defined correctness checks.
+- [ ] Queries complete through the external posting list pipeline.
+- [ ] Cache hits and misses return correct posting list data.
+- [ ] Top-k search results pass correctness checks.
+- [ ] All three cache policies can be used during search.
 
-**Internal Deadline: November 12 — Core Prototype Completed.**
+**Milestone:** WP5 completed.
 
 ---
 
-### Week 3: November 13 – November 19
+### Phase 5 — Workload Generation and Benchmark Framework
 
-**Milestone: Workload Generation and Main Experiments**
+**Target Date:** November 19, 2026
 
-**Tasks:**
+**Status:** Pending
+
+#### WP6 — Workload Generator
 
 - [ ] Implement Uniform workload generation.
 - [ ] Implement Zipf workload generation.
-- [ ] Validate the resulting cluster access distributions.
-- [ ] Implement Cache Hit Rate measurement.
-- [ ] Implement Query Latency measurement.
-- [ ] Implement Throughput (QPS) measurement.
-- [ ] Implement backing-storage read counting.
-- [ ] Prepare the five approved dataset families.
-- [ ] Create automated experiment configurations.
-- [ ] Compare LRU, LFU, and Random Replacement.
-- [ ] Evaluate 10%, 20%, 40%, and 80% cache capacities.
-- [ ] Run Uniform and Zipf experiments.
-- [ ] Save raw experimental results.
+- [ ] Support reproducible random seeds.
+- [ ] Validate generated access distributions.
+
+#### WP7 — Benchmark Runner: Initial Implementation
+
+- [ ] Define experiment configuration parameters.
+- [ ] Support configurable cache policies.
+- [ ] Support configurable cache ratios.
+- [ ] Support Uniform and Zipf workloads.
+- [ ] Implement single-configuration benchmark execution.
+- [ ] Initialize independent cache states between experiments.
 
 **Deliverables:**
 
-- Automated workload generation and evaluation pipeline.
-- Experimental results across the planned dataset families.
-- Initial performance comparison tables.
+- Uniform and Zipf Workload Generator.
+- Initial automated Benchmark Runner.
 
-**Acceptance Criteria:**
-
-- [ ] All four metrics are recorded correctly.
-- [ ] Experiment configurations are reproducible.
-- [ ] The intended workload distributions are validated.
-- [ ] The main experimental matrix has been executed.
-- [ ] Results are stored in a structured format.
-
-**Internal Deadline: November 19 — Main Experiments Completed.**
+**Milestone:** WP6 completed; WP7 initial implementation.
 
 ---
 
-### Week 4: November 20 – November 26
+### Phase 6 — Metrics, Integration, and Pilot Benchmark
 
-**Milestone: Experimental Analysis and Final Deliverables**
+**Target Period:** November 20 – November 23, 2026
 
-**Tasks:**
+**Status:** Pending
+
+**Scheduling Note:** This period is a provisional development window and depends on available project time.
+
+#### WP7 — Benchmark Runner Completion
+
+- [ ] Support automated experiment configuration execution.
+- [ ] Record experiment parameters and random seeds.
+- [ ] Support repeated benchmark runs.
+- [ ] Save structured experimental results.
+
+#### WP8 — Metrics and Results
+
+- [ ] Implement Cache Hit Rate measurement.
+- [ ] Implement Query Latency measurement.
+- [ ] Implement Throughput (QPS) measurement.
+- [ ] Implement backing-storage access counting.
+- [ ] Export benchmark results to CSV.
+- [ ] Validate metric calculations.
+
+#### End-to-End Integration
+
+- [ ] Run the complete pipeline using the development dataset.
+- [ ] Verify cache hit/miss behavior.
+- [ ] Verify search correctness.
+- [ ] Verify capacity enforcement.
+- [ ] Verify benchmark output and reproducibility.
+
+**Deliverable:** Complete WP1–WP8 core implementation with a validated Pilot Benchmark.
+
+**Milestone:** Core Implementation Completed and Pilot Benchmark Validated.
+
+---
+
+### Phase 7 — Main Experiments
+
+**Target Period:** November 23 – November 26, 2026, with possible continuation if required.
+
+**Status:** Pending
+
+#### Tasks
+
+- [ ] Prepare the SIFT dataset.
+- [ ] Prepare the GIST dataset.
+- [ ] Prepare the Deep dataset.
+- [ ] Prepare the GloVe dataset.
+- [ ] Prepare the Cohere dataset.
+- [ ] Build IVF indexes and external posting lists.
+- [ ] Execute LRU, LFU, and Random experiments.
+- [ ] Evaluate 10%, 20%, 40%, and 80% cache capacities.
+- [ ] Execute Uniform and Zipf workloads.
+- [ ] Run repeated experiments where required.
+- [ ] Verify result completeness and consistency.
+- [ ] Save reproducible raw experimental results.
+
+**Deliverables:**
+
+- Main experimental results.
+- Structured benchmark datasets.
+- Initial performance comparison tables.
+
+**Milestone:** Main Experiments Completed.
+
+**Schedule Risk:** The original November 19 experiment-completion milestone has been moved. Completing all dataset configurations by November 26 is an aggressive target and depends on dataset preparation, runtime, and available development time.
+
+---
+
+### Phase 8 — Experimental Analysis and Final Deliverables
+
+**Target Period:** November 23 – December 2, 2026
+
+**Status:** Pending
+
+**Note:** Analysis and report preparation may overlap with the final experimental runs.
+
+#### Tasks
 
 - [ ] Review experimental results for errors and inconsistencies.
 - [ ] Repeat selected experiments to assess stability.
 - [ ] Generate performance comparison figures.
-- [ ] Analyze differences among LRU, LFU, and Random Replacement.
+- [ ] Analyze LRU, LFU, and Random performance.
 - [ ] Analyze the effect of cache capacity.
 - [ ] Analyze the effect of workload distribution.
-- [ ] Document experimental limitations and threats to validity.
+- [ ] Document limitations and threats to validity.
 - [ ] Write the Final Report using the official ACM Proceedings Template.
 - [ ] Verify the six-page report limit.
 - [ ] Prepare the Final Presentation slides.
@@ -166,26 +300,22 @@ The project will compare three cache replacement policies (LRU, LFU, and Random 
 
 - Completed experimental analysis.
 - Final Report draft.
-- Final Presentation slides.
+- Presentation slides.
 - Reproducible project repository.
 
-**Acceptance Criteria:**
+**Original Internal Deadline:** November 26, 2026.
 
-- [ ] All required experimental comparisons are documented.
-- [ ] Figures and tables are supported by recorded results.
-- [ ] Final Report satisfies the ACM formatting and page requirements.
-- [ ] Slides explain the system architecture, methodology, and results.
-- [ ] No major implementation or experiment tasks remain.
-
-**Internal Deadline: November 26 — Project Completed.**
+**Revised Planning Note:** November 26 remains the preferred internal completion target, but the report and slides may require additional refinement through December 2.
 
 ---
 
-### Week 5: November 27 – December 3
+### Phase 9 — Final Review and Submission
 
-**Milestone: Final Review, Submission, and Exam Preparation**
+**Period:** November 27 – December 3, 2026
 
-**Tasks:**
+**Status:** Pending
+
+#### Tasks
 
 - [ ] Review the Final Report for technical and language errors.
 - [ ] Verify citations, formatting, and page count.
@@ -195,28 +325,47 @@ The project will compare three cache replacement policies (LRU, LFU, and Random 
 - [ ] Confirm the GitHub repository contains the required files.
 - [ ] Submit the Final Report by December 3.
 - [ ] Complete the Project Presentation on December 3.
-- [ ] Reserve remaining time for exam preparation.
 
-**Deliverables:**
-
-- Submitted Final Report.
-- Completed Project Presentation.
-- Final project repository.
-
-**Important:** No new major features or large-scale experiments should be scheduled during this week.
+**Final Deadline:** December 3, 2026.
 
 ---
 
-## 3. Project Completion Checklist
+## 3. Current Progress Summary
+
+**As of November 12, 2026**
+
+| Work Package | Status |
+|---|---|
+| WP1 — Dataset Loader | Completed |
+| WP2 — FAISS IVF Index | Completed |
+| WP3 — Posting List Storage | Completed |
+| WP4 — Redis Cache Manager | Partially Completed — Replacement Policies Pending |
+| WP5 — Cache-Aware Search | Not Started |
+| WP6 — Workload Generator | Not Started |
+| WP7 — Benchmark Runner | Not Started |
+| WP8 — Metrics and Results | Not Started |
+
+**Current Test Status:** 24 Cache Manager tests passed. Dataset Loader, IVF Index, and Posting List Storage tests were also completed in earlier development stages.
+
+---
+
+## 4. Project Completion Checklist
 
 ### Implementation
 
-- [ ] FAISS IVF index construction and cluster selection.
-- [ ] Disk-based posting list storage and retrieval.
-- [ ] Redis-based Cache Manager.
+- [x] Dataset loading and validation.
+- [x] FAISS IVF index construction and cluster selection.
+- [x] Disk-based posting list storage and retrieval.
+- [x] Redis GET/PUT and payload serialization.
+- [x] Byte-based capacity management.
+- [x] WATCH and transactional metadata updates.
+- [x] Manual cache eviction.
 - [ ] LRU, LFU, and Random eviction policies.
+- [ ] Automatic cache eviction integration.
 - [ ] End-to-end vector search and Top-k results.
 - [ ] Uniform and Zipf workload generation.
+- [ ] Automated benchmark execution.
+- [ ] Metrics collection and structured results.
 
 ### Evaluation
 
@@ -235,5 +384,25 @@ The project will compare three cache replacement policies (LRU, LFU, and Random 
 - [ ] Complete technical analysis and references.
 - [ ] Final Presentation slides.
 - [ ] GitHub repository verified.
-- [ ] All deliverables ready by November 26.
+- [ ] Final review completed.
 - [ ] Official submission completed by December 3.
+
+---
+
+## 5. Immediate Next Steps
+
+**Next Development Session — November 13**
+
+**Primary Goal:** Complete WP4 — Cache Replacement Policies and Integration.
+
+**Stretch Goal:** Begin WP5 — Cache-Aware IVF Vector Search.
+
+**Next Scheduled Development Sessions — November 18–19**
+
+**Primary Goals:** Complete WP5 and WP6, and begin WP7.
+
+**Following Development Window — November 20–23**
+
+**Primary Goal:** Complete WP7 and WP8 and validate the first End-to-End Benchmark.
+
+**Final Priority:** Obtain reliable experimental results early enough to support the December 3 report and presentation.
