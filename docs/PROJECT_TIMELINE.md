@@ -4,7 +4,7 @@
 **Team:** CacheCraft  
 **Repository:** `coen6317-cache-aware-ivf`  
 **Project Start Date:** October 30, 2026  
-**Timeline Updated:** November 12, 2026  
+**Timeline Updated:** November 13, 2026
 **Original Internal Deadline:** November 26, 2026  
 **Final Report Deadline:** December 3, 2026  
 **Project Presentation:** December 3, 2026
@@ -63,7 +63,7 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 **Period:** November 6 – November 12, 2026
 
-**Status:** Core infrastructure completed; cache replacement policies pending.
+**Status:** Completed — Core storage and cache infrastructure validated.
 
 #### WP1 — Dataset Loader
 
@@ -112,29 +112,29 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 **Target Date:** November 13, 2026
 
-**Status:** Pending
+**Status:** Completed — November 13, 2026
 
 #### WP4 — Remaining Implementation
 
-- [ ] Implement LRU victim selection.
-- [ ] Implement LFU victim selection.
-- [ ] Implement Random victim selection.
-- [ ] Maintain policy-specific access metadata.
-- [ ] Integrate victim selection with `evict()`.
-- [ ] Integrate automatic eviction with `put()`.
-- [ ] Ensure cache hits update policy metadata correctly.
-- [ ] Validate cache capacity enforcement after eviction.
-- [ ] Complete policy correctness and integration tests.
-- [ ] Ensure independent experiment configurations do not share stale cache state.
+- [x] Implement LRU victim selection.
+- [x] Implement LFU victim selection.
+- [x] Implement Random victim selection.
+- [x] Maintain policy-specific access metadata.
+- [x] Integrate victim selection with `evict()`.
+- [x] Integrate automatic eviction with `put()`.
+- [x] Ensure cache hits update policy metadata correctly.
+- [x] Validate cache capacity enforcement after eviction.
+- [x] Complete policy correctness and integration tests.
+- [x] Ensure independent experiment configurations do not share stale cache state.
 
 **Deliverable:** A configurable Redis Cache Manager supporting LRU, LFU, and Random Replacement.
 
 **Acceptance Criteria:**
 
-- [ ] All three policies select valid eviction victims.
-- [ ] Cache capacity remains within the configured byte limit.
-- [ ] Eviction correctly updates payload and metadata.
-- [ ] All three policies pass basic correctness tests.
+- [x] All three policies select valid eviction victims.
+- [x] Cache capacity remains within the configured byte limit.
+- [x] Eviction correctly updates payload and metadata.
+- [x] All three policies pass basic correctness tests.
 
 **Milestone:** WP4 completed.
 
@@ -144,28 +144,28 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 **Target Date:** November 18, 2026
 
-**Status:** Pending
+**Status:** Completed — November 13, 2026
 
 #### WP5 — Search Implementation
 
-- [ ] Integrate FAISS IVF cluster selection.
-- [ ] Implement cache-aware posting list retrieval.
-- [ ] Handle Redis Cache Hits.
-- [ ] Handle Cache Misses and disk reads.
-- [ ] Integrate cache insertion and automatic eviction.
-- [ ] Implement squared Euclidean distance computation.
-- [ ] Implement Top-k result selection.
-- [ ] Validate search results against a reference implementation.
-- [ ] Complete end-to-end search correctness tests.
+- [x] Integrate FAISS IVF cluster selection.
+- [x] Implement cache-aware posting list retrieval.
+- [x] Handle Redis Cache Hits.
+- [x] Handle Cache Misses and disk reads.
+- [x] Integrate cache insertion and automatic eviction.
+- [x] Implement squared Euclidean distance computation.
+- [x] Implement Top-k result selection.
+- [x] Validate search results against a reference implementation.
+- [x] Complete end-to-end search correctness tests.
 
 **Deliverable:** Functional Cache-Aware IVF Vector Search.
 
 **Acceptance Criteria:**
 
-- [ ] Queries complete through the external posting list pipeline.
-- [ ] Cache hits and misses return correct posting list data.
-- [ ] Top-k search results pass correctness checks.
-- [ ] All three cache policies can be used during search.
+- [x] Queries complete through the external posting list pipeline.
+- [x] Cache hits and misses return correct posting list data.
+- [x] Top-k search results pass correctness checks.
+- [x] All three cache policies can be used during search.
 
 **Milestone:** WP5 completed.
 
@@ -332,20 +332,20 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 ## 3. Current Progress Summary
 
-**As of November 12, 2026**
+**As of November 13, 2026**
 
 | Work Package | Status |
 |---|---|
 | WP1 — Dataset Loader | Completed |
 | WP2 — FAISS IVF Index | Completed |
 | WP3 — Posting List Storage | Completed |
-| WP4 — Redis Cache Manager | Partially Completed — Replacement Policies Pending |
-| WP5 — Cache-Aware Search | Not Started |
+| WP4 — Redis Cache Manager | Completed — 16 Policy Tests Passed |
+| WP5 — Cache-Aware Search | Completed — 17 Search Tests Passed |
 | WP6 — Workload Generator | Not Started |
 | WP7 — Benchmark Runner | Not Started |
 | WP8 — Metrics and Results | Not Started |
 
-**Current Test Status:** 24 Cache Manager tests passed. Dataset Loader, IVF Index, and Posting List Storage tests were also completed in earlier development stages.
+**Current Test Status:** WP4 passed 16 policy and integration tests; WP5 passed 17 search correctness tests, including cross-policy consistency. Earlier WP1–WP4 infrastructure tests were also completed.
 
 ---
 
@@ -360,9 +360,9 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 - [x] Byte-based capacity management.
 - [x] WATCH and transactional metadata updates.
 - [x] Manual cache eviction.
-- [ ] LRU, LFU, and Random eviction policies.
-- [ ] Automatic cache eviction integration.
-- [ ] End-to-end vector search and Top-k results.
+- [x] LRU, LFU, and Random eviction policies.
+- [x] Automatic cache eviction integration.
+- [x] End-to-end vector search and Top-k results.
 - [ ] Uniform and Zipf workload generation.
 - [ ] Automated benchmark execution.
 - [ ] Metrics collection and structured results.
@@ -391,18 +391,15 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 ## 5. Immediate Next Steps
 
-**Next Development Session — November 13**
+**November 13, 2026 — Completed**
 
-**Primary Goal:** Complete WP4 — Cache Replacement Policies and Integration.
+- [x] Complete WP4 — Cache Replacement Policies and Integration.
+- [x] Complete WP5 — Cache-Aware IVF Vector Search.
+- [x] Validate LRU, LFU, and Random replacement policies.
+- [x] Validate end-to-end search correctness and cross-policy consistency.
 
-**Stretch Goal:** Begin WP5 — Cache-Aware IVF Vector Search.
+**Next Development Session — November 18, 2026**
 
-**Next Scheduled Development Sessions — November 18–19**
+**Primary Goal:** Complete WP6 — Uniform and Zipf Workload Generator.
 
-**Primary Goals:** Complete WP5 and WP6, and begin WP7.
-
-**Following Development Window — November 20–23**
-
-**Primary Goal:** Complete WP7 and WP8 and validate the first End-to-End Benchmark.
-
-**Final Priority:** Obtain reliable experimental results early enough to support the December 3 report and presentation.
+**Secondary Goal:** Begin WP7 — Benchmark Runner.
