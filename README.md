@@ -94,13 +94,22 @@ Expected Redis response: `PONG`.
 
 ### Core Implementation
 
+- [x] Implement dataset loading and validation.
+- [x] Implement FAISS IVF indexing and cluster selection.
 - [x] Implement disk-based posting list storage.
 - [x] Implement Redis Cache Manager.
-- [x] Configure LRU, LFU, and Random eviction.
+- [x] Implement LRU, LFU, and Random cache replacement policies.
 - [x] Implement end-to-end cache-aware IVF search.
-- [x] Implement workload generation.
-- [ ] Implement performance measurement.
-- [ ] Run experimental evaluation.
+- [x] Implement Uniform and Zipf workload generation.
+- [x] Implement BenchmarkRunner core execution logic.
+- [x] Implement four-argument benchmark CLI.
+- [x] Implement dataset-specific configuration management.
+- [x] Build and validate the development IVF index.
+- [x] Generate development posting lists on local disk.
+- [ ] Complete Redis cache capacity initialization.
+- [ ] Complete end-to-end benchmark integration.
+- [ ] Implement performance metrics and structured result export.
+- [ ] Run experiments on five official datasets.
 
 ## 6. Project Timeline
 

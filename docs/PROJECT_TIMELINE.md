@@ -173,9 +173,7 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 ### Phase 5 — Workload Generation and Benchmark Framework
 
-**Target Date:** November 19, 2026
-
-**Status:** In Progress — WP6 completed on November 13, 2026; WP7 pending.
+**Status:** In Progress — WP6 completed; WP7 core implementation completed, with experiment integration ongoing.
 
 #### WP6 — Workload Generator
 
@@ -183,22 +181,23 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 - [x] Implement Zipf workload generation.
 - [x] Support reproducible random seeds.
 - [x] Validate generated access distributions.
+- [x] Pass 24 workload generator tests.
 
-#### WP7 — Benchmark Runner: Initial Implementation
+#### WP7 — Benchmark Runner
 
-- [ ] Define experiment configuration parameters.
-- [ ] Support configurable cache policies.
-- [ ] Support configurable cache ratios.
-- [ ] Support Uniform and Zipf workloads.
-- [ ] Implement single-configuration benchmark execution.
-- [ ] Initialize independent cache states between experiments.
+- [x] Implement single-configuration benchmark execution.
+- [x] Integrate workload generation with cache-aware search.
+- [x] Reset workload random state and Redis cache between runs.
+- [x] Pass 18 Benchmark Runner tests.
+- [x] Implement four-argument CLI interface.
+- [x] Create dataset-specific experiment configuration.
+- [x] Implement IVF Index build, save, and load operations in the experiment runner.
+- [x] Generate and store 10 development posting lists.
+- [ ] Calculate Redis cache capacity from posting list payload sizes.
+- [ ] Initialize all remaining benchmark components.
+- [ ] Execute and validate the complete development benchmark.
 
-**Deliverables:**
-
-- Uniform and Zipf Workload Generator.
-- Initial automated Benchmark Runner.
-
-**Milestone:** WP6 completed; WP7 initial implementation.
+**Milestone:** WP6 completed; WP7 core implementation validated, with full integration pending.
 
 ---
 
@@ -212,10 +211,12 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 #### WP7 — Benchmark Runner Completion
 
-- [ ] Support automated experiment configuration execution.
-- [ ] Record experiment parameters and random seeds.
-- [ ] Support repeated benchmark runs.
-- [ ] Save structured experimental results.
+- [ ] Calculate total serialized posting list size.
+- [ ] Derive Redis cache capacity from the selected cache ratio.
+- [ ] Initialize CacheManager, CacheAwareSearch, WorkloadGenerator, and BenchmarkRunner.
+- [ ] Prepare and load development query vectors.
+- [ ] Execute a complete development benchmark.
+- [ ] Validate consistent experimental conditions across cache policies.
 
 #### WP8 — Metrics and Results
 
