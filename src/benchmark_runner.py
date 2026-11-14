@@ -1,4 +1,5 @@
 import numpy as np
+import time
 
 
 VALID_WORKLOAD_TYPE = ["uniform", "zipf"]
@@ -20,6 +21,8 @@ class BenchmarkRunner:
         self.search_engine = search_engine
         self.workload_generator = workload_generator
         self.query_vectors = query_vectors
+        # Store per-query search latency in seconds.
+        self.query_latencies = []
 
 
     def run(self, num_accesses: int, workload: str, k: int, nprobe: int, skew: float = 1.0):
@@ -37,20 +40,29 @@ class BenchmarkRunner:
             query_access_sequence = self.workload_generator.generate_zipf(num_accesses, skew)
 
         # Step 3: Execute Search
-        search_results = []
+        search_results = [] # Record the search results
+        self.query_latencies = [] # Record the latency for each query
 
         # Cache Reset
         self.search_engine.cache_manager.reset_cache()
 
+        # Reset performance metrics for each benchmark run.
+        self.search_engine.cache_hits = 0
+        self.search_engine.cache_misses = 0
+        self.search_engine.disk_accesses = 0
+
         for query_id in query_access_sequence:
             query = self.query_vectors[int(query_id)]
 
+            start_time = time.perf_counter() # Set start time
             search_result = self.search_engine.search(
                 query,
                 k=k,
                 nprobe=nprobe
             )
+            end_time = time.perf_counter() # Set end time
 
             search_results.append(search_result)
+            self.query_latencies.append(end_time - start_time) # Add to query latency
 
         return search_results
