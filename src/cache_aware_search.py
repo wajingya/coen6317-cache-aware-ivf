@@ -6,6 +6,10 @@ class CacheAwareSearch:
         self.ivf_index = ivf_index
         self.posting_list_storage = posting_list_storage
         self.cache_manager = cache_manager
+        # Performance metrics counters.
+        self.cache_hits = 0
+        self.cache_misses = 0
+        self.disk_accesses = 0
 
     def search(self, query, k: int, nprobe: int):
         """Search for the k nearest neighbors."""
@@ -34,7 +38,11 @@ class CacheAwareSearch:
             cluster_id = int(cluster_id)
             posting_list = self.cache_manager.get(cluster_id)
             if posting_list is None:
+                self.cache_misses += 1 # Cache Missing counter
+
                 vector_ids, vectors = self.posting_list_storage.load_posting_list(cluster_id)
+
+                self.disk_accesses += 1 # Disk Access counter
                 try:
                     self.cache_manager.put(cluster_id, vector_ids, vectors)
                 except MemoryError:
@@ -42,7 +50,9 @@ class CacheAwareSearch:
                     # Search should continue using disk-loaded vectors.
                     pass
             else:
+                self.cache_hits += 1 # Cache Hit counter
                 vector_ids, vectors = posting_list
+
             vectors_lists.append([vector_ids, vectors])
 
         # Step 5: Compute squared L2 distances.
