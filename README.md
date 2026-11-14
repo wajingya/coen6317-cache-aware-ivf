@@ -52,6 +52,7 @@ coen6317-cache-aware-ivf/
 - Redis Server
 - redis-py
 - pytest
+- scipy
 
 ### Setup
 
@@ -93,11 +94,11 @@ Expected Redis response: `PONG`.
 
 ### Core Implementation
 
-- [ ] Implement disk-based posting list storage.
-- [ ] Implement Redis Cache Manager.
-- [ ] Configure LRU, LFU, and Random eviction.
-- [ ] Implement end-to-end cache-aware IVF search.
-- [ ] Implement workload generation.
+- [x] Implement disk-based posting list storage.
+- [x] Implement Redis Cache Manager.
+- [x] Configure LRU, LFU, and Random eviction.
+- [x] Implement end-to-end cache-aware IVF search.
+- [x] Implement workload generation.
 - [ ] Implement performance measurement.
 - [ ] Run experimental evaluation.
 
