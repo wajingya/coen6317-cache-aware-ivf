@@ -53,6 +53,8 @@ coen6317-cache-aware-ivf/
 - redis-py
 - pytest
 - scipy
+- pandas
+- matplotlib
 
 ### Setup
 
@@ -106,9 +108,11 @@ Expected Redis response: `PONG`.
 - [x] Implement dataset-specific configuration management.
 - [x] Build and validate the development IVF index.
 - [x] Generate development posting lists on local disk.
-- [ ] Complete Redis cache capacity initialization.
-- [ ] Complete end-to-end benchmark integration.
-- [ ] Implement performance metrics and structured result export.
+- [x] Complete Redis cache capacity initialization.
+- [x] Complete end-to-end benchmark integration.
+- [x] Implement performance metrics and structured result export.
+- [x] Validate all 24 experimental configurations using the development dataset.
+- [x] Generate eight performance comparison plots for the development dataset.
 - [ ] Run experiments on five official datasets.
 
 ## 6. Project Timeline
