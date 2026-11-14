@@ -175,14 +175,14 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 **Target Date:** November 19, 2026
 
-**Status:** Pending
+**Status:** In Progress — WP6 completed on November 13, 2026; WP7 pending.
 
 #### WP6 — Workload Generator
 
-- [ ] Implement Uniform workload generation.
-- [ ] Implement Zipf workload generation.
-- [ ] Support reproducible random seeds.
-- [ ] Validate generated access distributions.
+- [x] Implement Uniform workload generation.
+- [x] Implement Zipf workload generation.
+- [x] Support reproducible random seeds.
+- [x] Validate generated access distributions.
 
 #### WP7 — Benchmark Runner: Initial Implementation
 
@@ -341,11 +341,11 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 | WP3 — Posting List Storage | Completed |
 | WP4 — Redis Cache Manager | Completed — 16 Policy Tests Passed |
 | WP5 — Cache-Aware Search | Completed — 17 Search Tests Passed |
-| WP6 — Workload Generator | Not Started |
+| WP6 — Workload Generator | Completed — 22 Tests Passed |
 | WP7 — Benchmark Runner | Not Started |
 | WP8 — Metrics and Results | Not Started |
 
-**Current Test Status:** WP4 passed 16 policy and integration tests; WP5 passed 17 search correctness tests, including cross-policy consistency. Earlier WP1–WP4 infrastructure tests were also completed.
+**Current Test Status:** WP4 passed 16 policy and integration tests; WP5 passed 17 search correctness tests; WP6 passed 22 workload generation tests (9 Uniform and 13 Zipf). Earlier infrastructure tests were also completed.
 
 ---
 
@@ -363,7 +363,7 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 - [x] LRU, LFU, and Random eviction policies.
 - [x] Automatic cache eviction integration.
 - [x] End-to-end vector search and Top-k results.
-- [ ] Uniform and Zipf workload generation.
+- [x] Uniform and Zipf workload generation.
 - [ ] Automated benchmark execution.
 - [ ] Metrics collection and structured results.
 
@@ -395,11 +395,11 @@ The project compares three cache replacement policies (LRU, LFU, and Random Repl
 
 - [x] Complete WP4 — Cache Replacement Policies and Integration.
 - [x] Complete WP5 — Cache-Aware IVF Vector Search.
-- [x] Validate LRU, LFU, and Random replacement policies.
-- [x] Validate end-to-end search correctness and cross-policy consistency.
+- [x] Complete WP6 — Uniform and Zipf Workload Generator.
+- [x] Validate workload distributions and random seed reproducibility.
 
-**Next Development Session — November 18, 2026**
+**Next Development Session**
 
-**Primary Goal:** Complete WP6 — Uniform and Zipf Workload Generator.
+**Primary Goal:** Begin WP7 — Benchmark Runner.
 
-**Secondary Goal:** Begin WP7 — Benchmark Runner.
+**Secondary Goal:** Integrate workload generation with cache-aware search.
