@@ -18,11 +18,13 @@ class WorkloadGenerator:
         # The minimum query ID is 0 (inclusive).
         # The maximum query ID is num_queries - 1 (inclusive).
         # Generate a total of num_accesses query IDs.
-        return self.rng.integers(
+        query_access_sequence = self.rng.integers(
             low=0,
             high=self.num_queries,
             size=num_accesses
         )
+
+        return query_access_sequence
         
 
     def generate_zipf(self, num_accesses: int, skew: float = 1.0):
@@ -42,12 +44,16 @@ class WorkloadGenerator:
         probabilities = weights / np.sum(weights)
 
         # Sample query IDs according to their Zipf probabilities.
-        query_ids = self.rng.choice(
+        query_access_sequence = self.rng.choice(
             a=self.num_queries,
             size=num_accesses,
             replace=True,
             p=probabilities
         )
 
-        return query_ids
+        return query_access_sequence
+
+    def reset(self):
+        """Reset the random generator to its initial seed."""
+        self.rng = np.random.default_rng(self.random_seed)
 

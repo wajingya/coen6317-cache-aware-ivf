@@ -201,3 +201,43 @@ def test_zipf_invalid_accesses(invalid_accesses):
             num_accesses=invalid_accesses,
             skew=1.0,
         )
+
+
+
+def test_uniform_reset_reproducibility():
+    generator = WorkloadGenerator(num_queries=100, seed=42)
+
+    first_sequence = generator.generate_uniform(1000)
+
+    # Advance the random generator state.
+    generator.generate_uniform(1000)
+
+    generator.reset()
+
+    reset_sequence = generator.generate_uniform(1000)
+
+    assert np.array_equal(first_sequence, reset_sequence)
+
+
+def test_zipf_reset_reproducibility():
+    generator = WorkloadGenerator(num_queries=100, seed=42)
+
+    first_sequence = generator.generate_zipf(
+        num_accesses=1000,
+        skew=1.5
+    )
+
+    # Advance the random generator state.
+    generator.generate_zipf(
+        num_accesses=1000,
+        skew=1.5
+    )
+
+    generator.reset()
+
+    reset_sequence = generator.generate_zipf(
+        num_accesses=1000,
+        skew=1.5
+    )
+
+    assert np.array_equal(first_sequence, reset_sequence)
