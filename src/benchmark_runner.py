@@ -23,6 +23,8 @@ class BenchmarkRunner:
         self.query_vectors = query_vectors
         # Store per-query search latency in seconds.
         self.query_latencies = []
+        # Store the query access sequence for recall evaluation
+        self.query_access_sequence = None
 
 
     def run(self, num_accesses: int, workload: str, k: int, nprobe: int, skew: float = 1.0):
@@ -38,6 +40,9 @@ class BenchmarkRunner:
             query_access_sequence = self.workload_generator.generate_uniform(num_accesses)
         elif workload == "zipf":
             query_access_sequence = self.workload_generator.generate_zipf(num_accesses, skew)
+
+        # Preserve the exact query IDs used in this benchmark run.
+        self.query_access_sequence = query_access_sequence.copy()
 
         # Step 3: Execute Search
         search_results = [] # Record the search results

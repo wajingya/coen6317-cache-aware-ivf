@@ -14,7 +14,12 @@ import numpy as np
 from pathlib import Path
 import csv
 from datetime import datetime
+# import faiss
 
+from experiments.evaluate_recall import (
+    calculate_recall_at_k,
+    load_ground_truth,
+)
 
 def main():
     parser = argparse.ArgumentParser(
@@ -204,9 +209,50 @@ def main():
         nprobe=config["nprobe"]
     )
 
+    # print("Query Access Sequence:", benchmark_runner.query_access_sequence)
+    # print("Sequence Length:", len(benchmark_runner.query_access_sequence))
     print("Benchmark completed successfully.")
     print("Total Queries Executed:", len(search_results))
     print("First Query Result:", search_results[0])
+
+    # # Temporary validation: compare CacheAwareSearch with FAISS IVF.
+    # first_query_id = int(benchmark_runner.query_access_sequence[0])
+    # first_query = query_vectors[first_query_id:first_query_id + 1]
+
+    # ivf_index.index.nprobe = config["nprobe"]
+    # _, faiss_ids = ivf_index.index.search(first_query, config["k"])
+
+    # cache_ids = [item["id"] for item in search_results[0]]
+
+    # print("FAISS IVF IDs:", faiss_ids[0].tolist())
+    # print("CacheAwareSearch IDs:", cache_ids)
+    # print("Top-k ID Sets Match:", set(faiss_ids[0].tolist()) == set(cache_ids))
+
+    # Step 13.1: Calculate Recall@k against exact ground truth.
+    mean_recall_at_k = None
+
+    if "ground_truth_path" in config:
+        ground_truth = load_ground_truth(config["ground_truth_path"])
+        query_sequence = benchmark_runner.query_access_sequence
+
+        if len(ground_truth) != len(query_vectors):
+            raise ValueError("Ground Truth query count does not match query vectors.")
+
+        recalls = []
+
+        for query_id, predicted_results in zip(query_sequence, search_results):
+            predicted_ids = [item["id"] for item in predicted_results]
+            exact_ids = ground_truth[int(query_id)].tolist()
+
+            recall = calculate_recall_at_k(
+                predicted_ids,
+                exact_ids,
+                config["k"],
+            )
+            recalls.append(recall)
+
+        mean_recall_at_k = float(np.mean(recalls))
+        print(f"Mean Recall@{config['k']}:", mean_recall_at_k)
 
     # Step 14: Get the Disk Accesses and Calculate the Cache Hit Rate
     print("Cache Hits:", search_engine.cache_hits)
@@ -228,10 +274,17 @@ def main():
     total_search_time = sum(query_latencies)
     average_query_latency = total_search_time / len(query_latencies) * 1000
 
+    # Calculate tail latency percentiles in milliseconds.
+    latencies_ms = np.asarray(query_latencies) * 1000
+
+    p95_latency_ms = float(np.percentile(latencies_ms, 95))
+    p99_latency_ms = float(np.percentile(latencies_ms, 99))
+
     print("Number of Latency Records:", len(query_latencies))
     print("Average Query Latency (ms):", average_query_latency)
     print("Total Search Time (s):", total_search_time)
-    
+    print("P95 Query Latency (ms):", p95_latency_ms)
+    print("P99 Query Latency (ms):", p99_latency_ms)
 
     # Step 16: Calculate the QPS
     qps = (
@@ -251,10 +304,18 @@ def main():
         "policy",
         "cache_ratio",
         "workload",
+        "nlist",
+        "nprobe",
+        "k",
+        "seed",
+        "num_accesses",
         "cache_hit_rate",
         "avg_latency_ms",
         "qps",
         "disk_accesses",
+        "mean_recall_at_k",
+        "p95_latency_ms",
+        "p99_latency_ms",
     ]
 
     # Generate the run_id based on the execution time
@@ -267,9 +328,17 @@ def main():
         "cache_ratio": args.cache_ratio,
         "workload": args.workload,
         "cache_hit_rate": cache_hit_rate,
+        "nlist": config["nlist"],
+        "nprobe": config["nprobe"],
+        "k": config["k"],
+        "seed": config["seed"],
+        "num_accesses": config["num_accesses"],
         "avg_latency_ms": average_query_latency,
         "qps": qps,
         "disk_accesses": disk_accesses,
+        "mean_recall_at_k": mean_recall_at_k,
+        "p95_latency_ms": p95_latency_ms,
+        "p99_latency_ms": p99_latency_ms,
     }
 
     file_exists = results_path.exists() and results_path.stat().st_size > 0
