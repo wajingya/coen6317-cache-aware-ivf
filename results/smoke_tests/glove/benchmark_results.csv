@@ -1,0 +1,2 @@
+run_id,dataset,policy,cache_ratio,workload,cache_hit_rate,avg_latency_ms,qps,disk_accesses
+20261125_204359_784571,glove,LRU,0.2,uniform,0.16,200.28629990047193,4.992852733796216,84

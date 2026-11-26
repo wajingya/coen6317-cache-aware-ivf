@@ -1,0 +1,2 @@
+run_id,dataset,policy,cache_ratio,workload,nlist,nprobe,k,seed,num_accesses,cache_hit_rate,avg_latency_ms,qps,disk_accesses,mean_recall_at_k,p95_latency_ms,p99_latency_ms
+20261126_003454_672156,cohere,LRU,0.2,uniform,100,10,10,42,1000,0.1967,99.33996173999913,10.066442371070002,8033,0.9234000000000001,130.43033574831492,228.77526699914597

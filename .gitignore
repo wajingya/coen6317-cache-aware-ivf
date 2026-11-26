@@ -23,9 +23,12 @@ __pycache__/
 data/*
 !data/.gitkeep
 
-# Generated Experimental Results
-results/*
-!results/.gitkeep
+# Development-only benchmark results
+/results/dev/
+
+# Temporary experiment files
+/results/**/*.tmp
+/results/**/*.log
 
 # Temporary Files
 *.log
