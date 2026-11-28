@@ -7,9 +7,13 @@ import redis
 
 # Configuration
 cluster_id = 0
+# Specify the disk location of the validated posting list.
+# .npz is a file format provided by NumPy that allows multiple NumPy arrays to be stored in a single file.
+# A single .npz file can store a complete posting list, including both vector IDs and vector data.
 file_path = Path(f"data/posting_lists/validated_cluster_{cluster_id}.npz")
+# Define a Redis key to identify the selected posting list.
 cache_key = f"cachecraft:poc:cluster:{cluster_id}"
-
+# Initialize a Redis client for the local Redis server.
 client = redis.Redis(host="localhost", port=6379)
 
 assert client.ping(), "Redis connection failed"
@@ -24,11 +28,17 @@ def load_posting_list():
         source = "CACHE HIT"
         data = cached_data
     else:
+        # Record a cache miss.
         source = "CACHE MISS"
+        # Read the posting list file as binary data from disk.
         data = file_path.read_bytes()
+        # Store the binary data in the Redis cache.
         client.set(cache_key, data)
 
+    # Wrap the binary data in an in-memory file-like object
+    # and load the NumPy arrays without accessing the disk again.
     with np.load(io.BytesIO(data), allow_pickle=False) as loaded:
+        # Extract independent copies of vector IDs and vector data.
         ids = loaded["ids"].copy()
         vectors = loaded["vectors"].copy()
 
