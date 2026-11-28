@@ -8,8 +8,10 @@ __pycache__/
 .pytest_cache/
 
 # Environment Variables and Secrets
+# Ignore environment files containing sensitive information
 .env
 .env.*
+# Keep the environment configuration template
 !.env.example
 
 # macOS
@@ -17,10 +19,12 @@ __pycache__/
 
 # IDE
 .vscode/
+# Ignore JetBrains IDE-specific project settings
 .idea/
 
 # Large Datasets
 data/*
+# Ignore large datasets while preserving the data directory
 !data/.gitkeep
 
 # Development-only benchmark results
