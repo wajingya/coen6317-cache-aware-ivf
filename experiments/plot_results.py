@@ -95,7 +95,16 @@ def main():
             ["workload", "policy", "cache_ratio"],
             as_index=False
         )[
-            ["cache_hit_rate", "avg_latency_ms", "qps", "disk_accesses"]
+            # ["cache_hit_rate", "avg_latency_ms", "qps", "disk_accesses"]
+            [
+                "cache_hit_rate",
+                "avg_latency_ms",
+                "qps",
+                "disk_accesses",
+                "mean_recall_at_k",
+                "p95_latency_ms",
+                "p99_latency_ms",
+            ]
         ]
         .mean()
     )
@@ -105,11 +114,20 @@ def main():
     # Step 3: Generate performance comparison plots.
     plots_dir.mkdir(parents=True, exist_ok=True)
 
+    # metrics = {
+    #     "cache_hit_rate": "Cache Hit Rate",
+    #     "avg_latency_ms": "Average Query Latency (ms)",
+    #     "qps": "Throughput (QPS)",
+    #     "disk_accesses": "Disk Accesses",
+    # }
     metrics = {
         "cache_hit_rate": "Cache Hit Rate",
         "avg_latency_ms": "Average Query Latency (ms)",
         "qps": "Throughput (QPS)",
         "disk_accesses": "Disk Accesses",
+        "mean_recall_at_k": "Mean Recall@10",
+        "p95_latency_ms": "P95 Query Latency (ms)",
+        "p99_latency_ms": "P99 Query Latency (ms)",
     }
 
     for workload in ["uniform", "zipf"]:
