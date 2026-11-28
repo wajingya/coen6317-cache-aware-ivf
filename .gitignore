@@ -29,11 +29,12 @@ data/*
 
 # Development-only benchmark results
 /results/dev/
-
-# Temporary experiment files
-/results/**/*.tmp
-/results/**/*.log
+/results/smoke_tests/
+/results/pilot_runs/
 
 # Temporary Files
 *.log
 *.tmp
+
+# Internal project documentation and development history
+/docs/
