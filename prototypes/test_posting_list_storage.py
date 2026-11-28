@@ -7,12 +7,21 @@ dimension = 32
 num_vectors = 1000
 num_clusters = 10
 
+# Initialize a random number generator with a fixed seed to ensure reproducibility.
 rng = np.random.default_rng(42)
+# Generate synthetic vectors with the specified number and dimensionality, using 32-bit floating-point values.
 vectors = rng.random((num_vectors, dimension), dtype=np.float32)
 
+# Create a coarse quantizer for centroid search using squared Euclidean distance.
 quantizer = faiss.IndexFlatL2(dimension)
+# Initialize an empty IVFFlat index with the specified
+# quantizer, vector dimensionality, and number of clusters.
 index = faiss.IndexIVFFlat(quantizer, dimension, num_clusters)
+
+# Train the IVF index to learn cluster centroids.
 index.train(vectors)
+# Assign vectors to their nearest centroids and store
+# the uncompressed vectors in the corresponding posting lists.
 index.add(vectors)
 
 # Step 2: Extract a posting list
