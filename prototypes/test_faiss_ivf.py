@@ -61,6 +61,8 @@ for cluster_id in range(index.nlist):
     # Returns an FAISS inner data pointer
     list_size = inverted_lists.list_size(cluster_id)
 
+    # When we call certain low-level FAISS interfaces from Python, 
+    # they may return a pointer to a C++ memory address rather than a Python list or a NumPy array.
     # SWIG: Simplified Wrapper and Interface Generator
     # It used to convert the interface bounds between different languages
     # Enveloed the FAISS inner C++ data pointer as a Numpy Arrary View which can be accessed by Python
@@ -71,7 +73,7 @@ for cluster_id in range(index.nlist):
 
     print(f"Cluster {cluster_id}: {list_size} vectors")
     print(f"Vector IDs: {vector_ids[:10]}")
-
+    # Count the total posting list in one cluster
     total_entries += list_size
 
 print("\nTotal entries across posting lists:", total_entries)
