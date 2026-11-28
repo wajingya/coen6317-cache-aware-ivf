@@ -8,6 +8,11 @@ from src.posting_list_storage import PostingListStorage
 
 
 def test_extract_posting_list(tmp_path):
+    """
+    Verify that a posting list is correctly extracted from the
+    IVF index with valid vector IDs, shapes, and data types,
+    and that the extracted vectors match the original dataset.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -40,6 +45,11 @@ def test_extract_posting_list(tmp_path):
 
 
 def test_extract_all_posting_lists(tmp_path):
+    """
+    Verify that all posting lists are correctly extracted
+    and that every vector in the original dataset appears
+    exactly once across all posting lists.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -75,8 +85,11 @@ def test_extract_all_posting_lists(tmp_path):
     )
 
 
-
 def test_save_posting_list(tmp_path):
+    """
+    Verify that a posting list is correctly saved to a .npz
+    file with its vector IDs and vector data preserved.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -121,10 +134,11 @@ def test_save_posting_list(tmp_path):
     )
 
 
-import pytest
-
-
 def test_load_posting_list(tmp_path):
+    """
+    Verify that a posting list is correctly loaded from disk
+    with its original vector IDs, vector data, and data types.
+    """
     storage = PostingListStorage(str(tmp_path))
 
     # Prepare sample posting list
@@ -153,6 +167,10 @@ def test_load_posting_list(tmp_path):
 
 
 def test_load_missing_posting_list(tmp_path):
+    """
+    Verify that loading a nonexistent posting list
+    raises FileNotFoundError.
+    """
     storage = PostingListStorage(str(tmp_path))
 
     with pytest.raises(FileNotFoundError):
@@ -160,7 +178,11 @@ def test_load_missing_posting_list(tmp_path):
 
 
 def test_all_posting_lists_disk_roundtrip(tmp_path):
-    """Verify extraction, disk storage, and loading for all clusters."""
+    """
+    Verify the complete extraction, saving, and loading workflow
+    for all posting lists, ensuring data integrity and that
+    every original vector is preserved exactly once.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
