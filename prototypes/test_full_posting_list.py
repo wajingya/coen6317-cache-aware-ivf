@@ -1,3 +1,11 @@
+"""
+# Objective:
+# Verify that both vector IDs and vector data from a selected
+# IVF posting list can be extracted, saved to disk, and loaded
+# without data loss.
+# Validate the extracted vectors against the original dataset.
+"""
+
 import faiss
 import numpy as np
 from pathlib import Path
@@ -16,20 +24,27 @@ index.train(vectors)
 index.add(vectors)
 
 # Step 2: Extract vector IDs and vector data
+
+# Select the first posting list and obtain its vector count.
 cluster_id = 0
 list_size = index.invlists.list_size(cluster_id)
 
+# Extract vector IDs from the selected posting list
+# and create an independent NumPy array.
 vector_ids = faiss.rev_swig_ptr(
     index.invlists.get_ids(cluster_id),
     list_size
 ).copy()
 
+# Extract the raw vector data from the selected posting list.
+# code_size represents the number of bytes per encoded vector.
 vector_data = faiss.rev_swig_ptr(
     index.invlists.get_codes(cluster_id),
     list_size * index.code_size
 ).copy()
 
 # Step 3: Convert raw bytes into float32 vectors
+# -1 represents Automatically Infer the Dimension
 cluster_vectors = vector_data.view(np.float32).reshape(-1, dimension)
 
 # Step 4: Save both IDs and vectors
