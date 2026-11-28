@@ -6,47 +6,74 @@ from src.ivf_index import IVFIndex
 import faiss
 
 def test_ivf_index_build():
+    """
+    Verify that the IVF index is correctly initialized,
+    trained, and populated with dataset vectors.
+    """
+
+    # Load the development dataset with 128-dimensional vectors.
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
     )
 
+     # Initialize an IVF index with 100 clusters.
     ivf = IVFIndex(dimension=128, nlist=100)
 
     # Before training
+    # Verify that the index has not been trained.
     assert ivf.index.is_trained is False
+    # Verify that no vectors have been added to the index.
     assert ivf.index.ntotal == 0
+    # Verify that the number of inverted lists is 100.
     assert ivf.index.nlist == 100
 
-    # Build the index
+    # Train the IVF index and add the dataset vectors.
     ivf.build(vectors)
 
     # After training and adding vectors
+    # Verify that the index has been successfully trained.
     assert ivf.index.is_trained is True
+    # Verify that all 10,000 vectors have been added.
     assert ivf.index.ntotal == 10000
+    # Verify that the vector dimension is 128.
     assert ivf.index.d == 128
+    # Verify that the number of inverted lists remains unchanged.
     assert ivf.index.nlist == 100
 
 
 
 def test_ivf_index_save_load(tmp_path):
+    """
+    Verify that an IVF index can be saved to disk and restored
+    without losing its configuration, indexed vectors, or search consistency.
+    """
+    # Load the development dataset.
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
     )
 
-    # Build original index
+    # Initialize and build the original IVF index.
     original = IVFIndex(dimension=128, nlist=100)
     original.build(vectors)
+
+    # Configure the index to search five clusters per query.
     original.index.nprobe = 5
 
+    # Select the first five vectors as query vectors.
     query = vectors[:5]
+
+    # Retrieve the top 10 nearest neighbors for each query.
     original_distances, original_ids = original.index.search(query, 10)
 
-    # Save index
+    # Construct the index file path within the temporary directory.
     file_path = tmp_path / "indexes" / "ivf.index"
+
+    # Serialize and save the original IVF index to disk.
     original.save(str(file_path))
 
+    # Verify that the index file has been successfully created.
     assert file_path.is_file()
 
     # Load into another IVFIndex instance
@@ -76,6 +103,10 @@ def test_ivf_index_save_load(tmp_path):
 
 
 def test_ivf_index_select_clusters():
+    """
+    Verify that select_clusters() returns valid and unique
+    cluster IDs and distances consistent with FAISS quantizer search.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -117,7 +148,10 @@ def test_ivf_index_select_clusters():
 
 
 def test_cluster_assignment_consistency():
-    """Check whether vectors belong to their nearest centroids."""
+    """
+    Verify that every vector stored in an inverted list
+    is assigned to its nearest cluster centroid.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -147,7 +181,11 @@ def test_cluster_assignment_consistency():
 
 
 def test_nearest_centroid_correctness():
-    """Independently verify the nearest cluster centroids."""
+    """
+    Independently verify that select_clusters() returns
+    the nearest cluster centroids and their correct squared
+    Euclidean distances using NumPy calculations.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
@@ -191,7 +229,10 @@ def test_nearest_centroid_correctness():
 
 
 def test_posting_list_integrity():
-    """Verify that each vector appears in exactly one posting list."""
+    """
+    Verify that every indexed vector appears in exactly one
+    posting list, with no missing or duplicated vector IDs.
+    """
     vectors = load_vectors(
         "data/processed/dev_vectors.npy",
         expected_dim=128
